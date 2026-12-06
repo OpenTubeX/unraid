@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenTubeX</Name>
+  <Repository>ghcr.io/opentubex/opentubex-web:latest</Repository>
+  <Registry>https://github.com/OpenTubeX/OpenTubeX/pkgs/container/opentubex-web</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/OpenTubeX/OpenTubeX/discussions</Support>
+  <Project>https://opentubex.org</Project>
+  <ReadMe>https://opentubex.org/docs/self-hosting/</ReadMe>
+  <Overview>OpenTubeX is a private YouTube client. This container runs its web app, which you open in any browser. Your subscriptions, history, and playlists stay in each browser; the server stores none of them. Sync them between devices with OpenTubeX sync.
+
+Browsers only store the library over HTTPS, so open the WebUI on the HTTPS port and accept the certificate warning once. The certificate is self-signed. To avoid the warning, trust the root certificate in the app data folder (caddy/pki/authorities/local/root.crt), or put Tailscale Serve or a reverse proxy with its own certificate in front of the HTTP port.
+
+This container has no Invidious server of its own. Install the OpenTubeX Local API browser extension to request YouTube from your browser; without it, OpenTubeX uses public Invidious instances, or the Invidious server you set in its settings.</Overview>
+  <Category>MediaApp:Video</Category>
+  <WebUI>https://[IP]:[PORT:443]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/OpenTubeX/unraid/main/templates/opentubex.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/OpenTubeX/unraid/main/icon.png</Icon>
+  <ExtraSearchTerms>youtube invidious video player</ExtraSearchTerms>
+  <Requires>Open the WebUI over HTTPS: browsers don't let OpenTubeX store its library on plain http:// addresses.</Requires>
+  <License>AGPL-3.0-or-later</License>
+  <Screenshot>https://raw.githubusercontent.com/OpenTubeX/OpenTubeX/development/docs/screenshots/OpenTubeX1-dark.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/OpenTubeX/OpenTubeX/development/docs/screenshots/OpenTubeX2-dark.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/OpenTubeX/OpenTubeX/development/docs/screenshots/OpenTubeX3-dark.png</Screenshot>
+  <Config Name="HTTPS port" Target="443" Default="8443" Mode="tcp" Description="Open OpenTubeX here. Uses a self-signed certificate." Type="Port" Display="always" Required="true" Mask="false">8443</Config>
+  <Config Name="HTTP port" Target="80" Default="8080" Mode="tcp" Description="Plain HTTP, for a reverse proxy or Tailscale Serve that adds HTTPS." Type="Port" Display="always" Required="false" Mask="false">8080</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/opentubex" Mode="rw" Description="Keeps the HTTPS certificate, so browsers don't warn again after updates." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/opentubex</Config>
+  <Config Name="Own Invidious server" Target="OPENTUBEX_INVIDIOUS" Default="false" Description="Leave at false. Set to true only if containers named invidious (port 3000) and companion (port 8282) run on the same custom Docker network." Type="Variable" Display="advanced-hide" Required="false" Mask="false">false</Config>
+</Container>

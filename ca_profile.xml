@@ -1,0 +1,5 @@
+<CommunityApplications>
+  <Profile>The official Unraid template for [OpenTubeX](https://opentubex.org), a private YouTube client. It runs the OpenTubeX web app, which you open in any browser. For help, ask in [OpenTubeX's discussions](https://github.com/OpenTubeX/OpenTubeX/discussions) or open an [issue](https://github.com/OpenTubeX/OpenTubeX/issues).</Profile>
+  <Icon>https://raw.githubusercontent.com/OpenTubeX/unraid/main/icon.png</Icon>
+  <WebPage>https://opentubex.org</WebPage>
+</CommunityApplications>
