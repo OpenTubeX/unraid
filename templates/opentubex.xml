@@ -11,7 +11,7 @@
   <ReadMe>https://opentubex.org/docs/self-hosting/</ReadMe>
   <Overview>OpenTubeX is a private YouTube client. This container runs its web app, which you open in any browser. Your subscriptions, history, and playlists stay in each browser; the server stores none of them. Sync them between devices with OpenTubeX sync.
 
-Browsers only store the library over HTTPS, so open the WebUI on the HTTPS port and accept the certificate warning once. The certificate is self-signed. To avoid the warning, trust the root certificate in the app data folder (caddy/pki/authorities/local/root.crt), or put Tailscale Serve or a reverse proxy with its own certificate in front of the HTTP port.
+Browsers only store the library over HTTPS, so open the WebUI on the HTTPS port and accept the certificate warning once. The certificate is self-signed. To avoid the warning, trust the root certificate in the app data folder (caddy/pki/authorities/local/root.crt) and open OpenTubeX by the server's name, such as https://tower.local:8443, not its IP address. Or put Tailscale Serve or a reverse proxy with its own certificate in front of the HTTP port.
 
 This container has no Invidious server of its own. Install the OpenTubeX Local API browser extension to request YouTube from your browser; without it, OpenTubeX uses public Invidious instances, or the Invidious server you set in its settings.</Overview>
   <Category>MediaApp:Video</Category>
